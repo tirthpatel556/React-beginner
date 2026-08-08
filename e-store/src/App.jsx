@@ -9,6 +9,12 @@ import Layout from './Layout/Layout'
 import Shop from './Pages/Shop'
 import Login from './Pages/Login'
 import Register from './Pages/Register'
+import ManageProducts from './Admin/ManageProducts'
+import ManageCategory from './Admin/ManageCategory'
+import AdminLayout from './Layout/AdminLayout'
+import AdminDashboard from './Admin/AdminDashboard'
+import Profile from './Pages/Profile'
+import AddToCart from './Pages/AddToCart'
 
 
 const App = () => {
@@ -20,10 +26,19 @@ const App = () => {
             <Route index element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path='/shop' element={<Shop />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path='/shop' element={<Shop />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/add-to-cart" element={<AddToCart />} />
+            <Route path='/manage-products' element={<ManageProducts />} />
+            <Route path='/manage-categorys' element={<ManageCategory />} />
             <Route path="*" element={<NoPage />} />
+          </Route>
+
+          <Route path='/admin' element={<AdminLayout />} >
+          <Route index element={<AdminDashboard />} />
+          
           </Route>
         </Routes>
       </BrowserRouter>
